@@ -277,7 +277,7 @@ def cross_category_deduplicate(all_masks, world_points, world_points_conf, conf_
                 for j in group_indices:
                     if i == j: continue
                     key = (min(i, j), max(i, j))
-                    ov1, ov2 = overlap_matrix[key]
+                    ov1, ov2 = overlap_matrix.get(key, (0.0, 0.0))  # local patch: pairs skipped via union-find have no entry
                     overlap_val = ov1 if i < j else ov2
                     
                     total_overlap += overlap_val

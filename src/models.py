@@ -2,7 +2,7 @@ from vggt.models.vggt import VGGT
 import os
 import torch
 import gc
-from transformers import AutoModelForImageTextToText, AutoProcessor
+# (unused; absent in transformers 4.39.3 pinned by sam3d) from transformers import AutoModelForImageTextToText, AutoProcessor
 from omegaconf import OmegaConf
 from hydra.utils import instantiate, get_method
 from scipy.spatial import Delaunay

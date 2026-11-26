@@ -177,4 +177,6 @@ if __name__ == "__main__":
     if not os.path.exists(args.input_video):
         raise FileNotFoundError(f"Input video or image directory not found: {args.input_video}")
     os.makedirs(args.output_path, exist_ok=True)
-    main(args)
+    # local patch: SAM3 weights are bf16, run under autocast (as in SAM3 examples)
+    with torch.autocast("cuda", dtype=torch.bfloat16):
+        main(args)

@@ -122,8 +122,9 @@ def _generate_all_instances_worker(
     except Exception:
         queue.put((False, traceback.format_exc()))
     finally:
+        # local patch: do NOT cancel_join_thread here, otherwise the worker exits
+        # before the large result payload is flushed and the parent waits forever.
         queue.close()
-        queue.cancel_join_thread()
 
 
 def generate_3d_asset_in_subprocess(
